@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 import type { DTOAccount } from '@podverse/helpers';
+import { clampPlaybackSpeed } from '@podverse/helpers';
 
 import { syncListenStatsGateFromAccount } from '../utils/statsTracking/statsTracking';
 import { useLocalSettings } from './LocalSettings';
@@ -23,7 +24,8 @@ type AccountProviderProps = {
 
 export const AccountProvider = ({ children, ssrLoggedInAccount = null }: AccountProviderProps) => {
   const [loggedInAccount, setLoggedInAccount] = useState<DTOAccount | null>(ssrLoggedInAccount);
-  const { preferredMediaType, setPreferredMediaType } = useLocalSettings();
+  const { preferredMediaType, setPreferredMediaType, playbackSpeed, setPlaybackSpeed } =
+    useLocalSettings();
 
   useEffect(() => {
     syncListenStatsGateFromAccount(loggedInAccount);
@@ -42,6 +44,19 @@ export const AccountProvider = ({ children, ssrLoggedInAccount = null }: Account
       setPreferredMediaType(dbPreferred);
     }
   }, [loggedInAccount, preferredMediaType, setPreferredMediaType]);
+
+  // DB wins for logged-in users: reconcile the account's saved playback speed into
+  // the device-level cookie. Anonymous users keep their cookie-only speed.
+  useEffect(() => {
+    const dbSpeed =
+      loggedInAccount?.account_settings?.account_settings_playback?.preferred_playback_speed;
+    if (typeof dbSpeed === 'number' && Number.isFinite(dbSpeed)) {
+      const clamped = clampPlaybackSpeed(dbSpeed);
+      if (clamped !== playbackSpeed) {
+        setPlaybackSpeed(clamped);
+      }
+    }
+  }, [loggedInAccount, playbackSpeed, setPlaybackSpeed]);
 
   return (
     <AccountContext.Provider value={{ loggedInAccount, setLoggedInAccount }}>

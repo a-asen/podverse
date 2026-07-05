@@ -31,13 +31,18 @@ export async function reqAccountSettingsListenStatsUpdate(
 
 export async function reqAccountSettingsPlaybackUpdate(
   api: ApiRequestService,
-  params: { preferred_media_type: MediaTypePreference }
+  params: { preferred_media_type?: MediaTypePreference; preferred_playback_speed?: number }
 ): Promise<DTOAccount> {
   await api.apiRequest({
     path: '/account-settings/playback',
     method: 'PATCH',
     data: {
-      preferred_media_type: params.preferred_media_type,
+      ...(params.preferred_media_type !== undefined
+        ? { preferred_media_type: params.preferred_media_type }
+        : {}),
+      ...(params.preferred_playback_speed !== undefined
+        ? { preferred_playback_speed: params.preferred_playback_speed }
+        : {}),
     },
     config: {
       withCredentials: true,

@@ -599,7 +599,10 @@ export class ApiRequestService {
     return reqAccountSettingsListenStatsUpdate(this, params);
   }
 
-  reqAccountSettingsPlaybackUpdate(params: { preferred_media_type: MediaTypePreference }) {
+  reqAccountSettingsPlaybackUpdate(params: {
+    preferred_media_type?: MediaTypePreference;
+    preferred_playback_speed?: number;
+  }) {
     return reqAccountSettingsPlaybackUpdate(this, params);
   }
 

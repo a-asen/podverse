@@ -4,4 +4,5 @@ export interface DTOAccountSettingsPlayback {
   id: number;
   account_settings_id: number;
   preferred_media_type: MediaTypePreference;
+  preferred_playback_speed: number;
 }

@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from 'react';
-import { createContext, useCallback, useContext, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 import type {
   AddByRSSResourceData,
@@ -15,6 +15,7 @@ import type {
 } from '@podverse/helpers';
 import { clampPlaybackSpeed } from '@podverse/helpers';
 
+import { getApiRequestService } from '../factories/apiRequestService';
 import type {
   MusicItemPlaybackIntent,
   PlaybackLoadDecision,
@@ -22,8 +23,12 @@ import type {
   PlaybackTarget,
 } from '../lib/playback';
 import { resolvePlaybackLoadDecision } from '../lib/playback';
+import { useAccount } from './Account';
 import { useLocalSettings } from './LocalSettings';
 import { useQueueResourcesAbridgedIndex } from './QueueResourcesAbridgedIndex';
+
+/** Debounce window for persisting a changed playback speed to the account (DB). */
+const PLAYBACK_SPEED_DB_SYNC_DEBOUNCE_MS = 800;
 
 /** State for "now playing" when the source is add-by-RSS (no DTO item). */
 export type MediaPlayerAddByRSSState = {
@@ -98,6 +103,8 @@ export const MediaPlayerProvider = ({ children }: MediaPlayerProviderProps) => {
   const { queueResourcesAbridgedIndex } = useQueueResourcesAbridgedIndex();
   const { playbackSpeed: persistedPlaybackSpeed, setPlaybackSpeed: persistPlaybackSpeed } =
     useLocalSettings();
+  const { loggedInAccount, setLoggedInAccount } = useAccount();
+  const speedDbSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [mpAddByRSS, setMPAddByRSS] = useState<MediaPlayerAddByRSSState>(null);
   const [mpChannel, setMPChannel] = useState<DTOChannel | null>(null);
   const [mpItem, setMPItem] = useState<DTOItem | null>(null);
@@ -121,15 +128,37 @@ export const MediaPlayerProvider = ({ children }: MediaPlayerProviderProps) => {
     useState<PlaybackSpeedValue>(persistedPlaybackSpeed);
 
   // Live speed lives here; also persist to the device (local-settings cookie) so it
-  // survives reloads/new sessions.
+  // survives reloads/new sessions, and — for logged-in users — debounce-sync it to
+  // the account (DB) so the preference follows them across devices.
   const setMPPlaybackSpeed = useCallback(
     (val: PlaybackSpeedValue) => {
       const clamped = clampPlaybackSpeed(val);
       setMPPlaybackSpeedState(clamped);
       persistPlaybackSpeed(clamped);
+
+      if (loggedInAccount) {
+        if (speedDbSyncTimerRef.current) {
+          clearTimeout(speedDbSyncTimerRef.current);
+        }
+        speedDbSyncTimerRef.current = setTimeout(() => {
+          getApiRequestService()
+            .reqAccountSettingsPlaybackUpdate({ preferred_playback_speed: clamped })
+            .then(setLoggedInAccount)
+            .catch(() => {
+              // Cookie is already updated; ignore DB persistence failure.
+            });
+        }, PLAYBACK_SPEED_DB_SYNC_DEBOUNCE_MS);
+      }
     },
-    [persistPlaybackSpeed]
+    [persistPlaybackSpeed, loggedInAccount, setLoggedInAccount]
   );
+
+  // Keep the live speed in sync when the persisted value changes from outside the
+  // player — e.g. the account's saved speed reconciled into the cookie after login.
+  // User-initiated changes set the same value here, so this is a no-op for them.
+  useEffect(() => {
+    setMPPlaybackSpeedState(persistedPlaybackSpeed);
+  }, [persistedPlaybackSpeed]);
   const [mpIsMuted, setMPIsMuted] = useState<boolean>(false);
   const [mpVolume, setMPVolume] = useState<number>(1.0);
   const [mpDuration, setMPDuration] = useState<number>(0);

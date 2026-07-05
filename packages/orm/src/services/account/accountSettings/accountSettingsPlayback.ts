@@ -7,7 +7,8 @@ import type { MediaTypePreference } from '@podverse/helpers';
 
 type UpdateDto = {
   account_id: number;
-  preferred_media_type: MediaTypePreference;
+  preferred_media_type?: MediaTypePreference;
+  preferred_playback_speed?: number;
 };
 
 export class AccountSettingsPlaybackService {
@@ -35,13 +36,23 @@ export class AccountSettingsPlaybackService {
     if (!accountSettings.account_settings_playback) {
       const obj = this.repositoryReadWrite.create({
         account_settings_id: accountSettings.id,
-        preferred_media_type: dto.preferred_media_type,
+        ...(dto.preferred_media_type !== undefined
+          ? { preferred_media_type: dto.preferred_media_type }
+          : {}),
+        ...(dto.preferred_playback_speed !== undefined
+          ? { preferred_playback_speed: dto.preferred_playback_speed }
+          : {}),
       });
       return this.repositoryReadWrite.save(obj);
     }
 
     const playbackSettings = accountSettings.account_settings_playback;
-    playbackSettings.preferred_media_type = dto.preferred_media_type;
+    if (dto.preferred_media_type !== undefined) {
+      playbackSettings.preferred_media_type = dto.preferred_media_type;
+    }
+    if (dto.preferred_playback_speed !== undefined) {
+      playbackSettings.preferred_playback_speed = dto.preferred_playback_speed;
+    }
     return this.repositoryReadWrite.save(playbackSettings);
   }
 }

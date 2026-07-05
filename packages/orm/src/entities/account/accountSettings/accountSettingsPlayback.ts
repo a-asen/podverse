@@ -25,4 +25,9 @@ export class AccountSettingsPlayback {
 
   @Column({ type: 'varchar', name: 'preferred_media_type', default: 'video' })
   preferred_media_type!: MediaTypePreference;
+
+  // Postgres `real` is returned by node-pg as a JS number (unlike `numeric`, which
+  // comes back as a string), so this maps cleanly to a number DTO field.
+  @Column({ type: 'real', name: 'preferred_playback_speed', default: 1.0 })
+  preferred_playback_speed!: number;
 }
