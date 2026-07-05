@@ -19,6 +19,7 @@ import { IMAGES } from '../../../../constants/images';
 import { ROUTES } from '../../../../constants/routes';
 import { useAccount } from '../../../../contexts/Account';
 import { useAutoQueue } from '../../../../contexts/AutoQueue';
+import { useHiddenEpisodes } from '../../../../contexts/HiddenEpisodes';
 import { useMediaPlayer } from '../../../../contexts/MediaPlayer';
 import { useModals } from '../../../../contexts/Modals';
 import { useQueues } from '../../../../contexts/Queue';
@@ -33,7 +34,7 @@ import { ItemRowMoreActions } from '../../../Media/ItemRowMoreActions';
 import { PlayButtonRow } from '../../../MediaPlayer/Buttons/PlayButtonRow';
 import { ReadableDate } from '../../../Time/ReadableDate';
 import { getDurationAndPositionStr, ReadableDuration } from '../../../Time/ReadableDuration';
-import { showToastPromise, showToastPromiseWithLoading } from '../../../Toast/Toast';
+import { showToast, showToastPromise, showToastPromiseWithLoading } from '../../../Toast/Toast';
 
 import styles from '../../../../styles/components/Common/List/Podcasts/Episodes/ListEpisodeRow.module.scss';
 
@@ -89,6 +90,8 @@ export const ListEpisodeRow: React.FC<Props> = ({
   const { queueResourcesAbridgedIndex } = useQueueResourcesAbridgedIndex();
   const { durationStr, positionStr } = getDurationAndPositionStr(item, queueResourcesAbridgedIndex);
   const { autoQueueConfig } = useAutoQueue();
+  const { isHidden, toggleHidden } = useHiddenEpisodes();
+  const episodeIsHidden = isHidden(item.id_text);
 
   const isActiveItem = item.id === mpItem?.id;
 
@@ -245,6 +248,14 @@ export const ListEpisodeRow: React.FC<Props> = ({
     });
   };
 
+  const hideEpisodeOnClick = () => {
+    toggleHidden(item.id_text);
+    showToast(
+      episodeIsHidden ? tFeatures('hide.episode_unhidden') : tFeatures('hide.episode_hidden'),
+      'success'
+    );
+  };
+
   const onLikeFromMenu = () => {
     if (!loggedInAccount) {
       setModalLoginRequired({
@@ -317,6 +328,15 @@ export const ListEpisodeRow: React.FC<Props> = ({
             ]
           : []),
       ];
+
+  if (!isEditModeQueue && !isEditModePlaylist) {
+    moreButtonMenuItems.push({
+      label: episodeIsHidden
+        ? tFeatures('hide.unhide_episode')
+        : tFeatures('hide.hide_episode'),
+      onClick: hideEpisodeOnClick,
+    });
+  }
 
   if (isEditModeQueue) {
     moreButtonMenuItems.push({

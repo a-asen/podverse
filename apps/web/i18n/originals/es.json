@@ -113,6 +113,13 @@
       "marked_as_played": "Marcado como Reproducido",
       "mark_as_played_error": "Error al marcar como reproducido"
     },
+    "hide": {
+      "hide_episode": "Ocultar Episodio",
+      "unhide_episode": "Mostrar Episodio",
+      "episode_hidden": "Episodio ocultado",
+      "episode_unhidden": "Episodio mostrado",
+      "show_hidden_with_count": "Mostrar ocultos ({count})"
+    },
     "playlist": {
       "playlist": "Lista de Reproducción",
       "playlists": "Listas de Reproducción",

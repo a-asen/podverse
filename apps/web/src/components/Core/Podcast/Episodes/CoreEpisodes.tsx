@@ -10,6 +10,7 @@ import { useModals } from '../../../../contexts/Modals';
 import { checkBackNavFlag } from '../../../../contexts/Navigation';
 import { useSkipInitialEffect } from '../../../../hooks/useSkipInitialEffect';
 import { scrollMainToTop } from '../../../../utils/scroll';
+import { HiddenEpisodesToggle } from '../../../Common/Podcast/Episode/HiddenEpisodesToggle';
 import { Pagination } from '../../../Pagination/Pagination';
 import type { ViewSelectedOption } from '../../../ViewSelector/ViewSelector';
 import { CoreEpisodeNodes } from './CoreEpisodeNodes';
@@ -66,19 +67,22 @@ export const CoreEpisodes: React.FC<Props> = ({
         />
       )}
       {showPagination && (
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-          setPage={setPage}
-          paginationControlsClassName={styles.paginationControls}
-        >
-          <CoreEpisodeNodes
-            channel={channel}
-            items={items}
-            viewSelected={viewSelected}
-            showChannelInfo={showChannelInfo}
-          />
-        </Pagination>
+        <>
+          <HiddenEpisodesToggle />
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            setPage={setPage}
+            paginationControlsClassName={styles.paginationControls}
+          >
+            <CoreEpisodeNodes
+              channel={channel}
+              items={items}
+              viewSelected={viewSelected}
+              showChannelInfo={showChannelInfo}
+            />
+          </Pagination>
+        </>
       )}
     </>
   );

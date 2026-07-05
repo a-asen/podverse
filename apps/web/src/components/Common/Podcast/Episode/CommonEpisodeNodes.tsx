@@ -5,6 +5,7 @@ import React from 'react';
 import type { DTOChannel, DTOItem } from '@podverse/helpers';
 import { Divider } from '@podverse/ui';
 
+import { useHiddenEpisodes } from '../../../../contexts/HiddenEpisodes';
 import { ListLiveItemRow } from '../../../List/LiveItem/ListLiveItemRow';
 import { CommonEpisodeListGridNode } from './CommonEpisodeGridNode';
 import { CommonEpisodeListRow } from './CommonEpisodeRow';
@@ -18,9 +19,10 @@ export const CommonEpisodeListNodes: React.FC<EpisodeListNodesProps> = ({
   viewSelected,
   showChannelInfo,
 }) => {
-  const filteredItems = items.filter((item): item is DTOItem & { channel: DTOChannel } =>
-    channel ? true : !!item.channel
-  );
+  const { isHidden, showHidden } = useHiddenEpisodes();
+  const filteredItems = items
+    .filter((item): item is DTOItem & { channel: DTOChannel } => (channel ? true : !!item.channel))
+    .filter((item) => showHidden || !isHidden(item.id_text));
 
   if (viewSelected === 'rows') {
     return (
@@ -45,7 +47,7 @@ export const CommonEpisodeListNodes: React.FC<EpisodeListNodesProps> = ({
                   playlist_id_text={null}
                 />
               )}
-              {idx < items.length - 1 && <Divider />}
+              {idx < filteredItems.length - 1 && <Divider />}
             </React.Fragment>
           );
         })}

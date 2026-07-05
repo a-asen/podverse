@@ -19,6 +19,7 @@ import { IMAGES } from '../../../../constants/images';
 import { ROUTES } from '../../../../constants/routes';
 import { useAccount } from '../../../../contexts/Account';
 import { useAutoQueue } from '../../../../contexts/AutoQueue';
+import { useHiddenEpisodes } from '../../../../contexts/HiddenEpisodes';
 import { useMediaPlayer } from '../../../../contexts/MediaPlayer';
 import { useModals } from '../../../../contexts/Modals';
 import { useQueues } from '../../../../contexts/Queue';
@@ -32,7 +33,7 @@ import { ItemRowMoreActions } from '../../../Media/ItemRowMoreActions';
 import { PlayButtonRow } from '../../../MediaPlayer/Buttons/PlayButtonRow';
 import { ReadableDate } from '../../../Time/ReadableDate';
 import { getDurationAndPositionStr, ReadableDuration } from '../../../Time/ReadableDuration';
-import { showToastPromise, showToastPromiseWithLoading } from '../../../Toast/Toast';
+import { showToast, showToastPromise, showToastPromiseWithLoading } from '../../../Toast/Toast';
 import type { EpisodeListRowProps } from './types';
 
 import styles from '../../../../styles/components/Common/List/Podcasts/Episodes/ListEpisodeRow.module.scss';
@@ -67,6 +68,8 @@ export const CommonEpisodeListRow: React.FC<EpisodeListRowProps> = ({
   const { queueResourcesAbridgedIndex } = useQueueResourcesAbridgedIndex();
   const { durationStr, positionStr } = getDurationAndPositionStr(item, queueResourcesAbridgedIndex);
   const { autoQueueConfig } = useAutoQueue();
+  const { isHidden, toggleHidden } = useHiddenEpisodes();
+  const episodeIsHidden = isHidden(item.id_text);
 
   const isActiveItem = item.id === mpItem?.id;
 
@@ -183,6 +186,14 @@ export const CommonEpisodeListRow: React.FC<EpisodeListRowProps> = ({
     }
   };
 
+  const hideEpisodeOnClick = () => {
+    toggleHidden(item.id_text);
+    showToast(
+      episodeIsHidden ? tFeatures('hide.episode_unhidden') : tFeatures('hide.episode_hidden'),
+      'success'
+    );
+  };
+
   const downloadEpisode = async () => {
     downloadEpisodeWithModal({
       item,
@@ -247,6 +258,12 @@ export const CommonEpisodeListRow: React.FC<EpisodeListRowProps> = ({
     {
       label: tFeatures('download.download_episode'),
       onClick: downloadEpisode,
+    },
+    {
+      label: episodeIsHidden
+        ? tFeatures('hide.unhide_episode')
+        : tFeatures('hide.hide_episode'),
+      onClick: hideEpisodeOnClick,
     },
   ];
 

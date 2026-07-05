@@ -16,6 +16,7 @@ import { AddByRSSListContextProvider } from '../contexts/AddByRSSListContext';
 import { AutoQueueProvider } from '../contexts/AutoQueue';
 import { CategoriesProvider } from '../contexts/Categories';
 import { ConfigProvider } from '../contexts/Config';
+import { HiddenEpisodesProvider } from '../contexts/HiddenEpisodes';
 import { LocalSettingsProvider } from '../contexts/LocalSettings';
 import { MediaPlayerProvider } from '../contexts/MediaPlayer';
 import { MediaPlayerControlsProvider } from '../contexts/MediaPlayerControls';
@@ -64,35 +65,37 @@ export default function Providers({
           <NavigationProvider>
             <LocalSettingsProvider ssrLocalSettings={ssrLocalSettings}>
               <ConsentGatedIntegrations />
-              <AccountProvider ssrLoggedInAccount={ssrLoggedInAccount}>
-                <NotificationsProvider>
-                  <QueuesProvider>
-                    <QueueResourcesAbridgedIndexProvider
-                      ssrQueueResourcesAbridgedIndex={ssrQueueResourcesAbridgedIndex}
-                    >
-                      <PlaylistsLikesProvider>
-                        <MediaPlayerCurrentTimeProvider>
-                          <MediaPlayerProvider>
-                            <MediaPlayerVideoProvider>
-                              <MediaPlayerControlsProvider>
-                                <AddByRSSListContextProvider>
-                                  <AutoQueueProvider ssrLocalSettings={ssrLocalSettings}>
-                                    <ModalsProvider>
-                                      <CategoriesProvider ssrCategories={categories}>
-                                        {children}
-                                      </CategoriesProvider>
-                                    </ModalsProvider>
-                                  </AutoQueueProvider>
-                                </AddByRSSListContextProvider>
-                              </MediaPlayerControlsProvider>
-                            </MediaPlayerVideoProvider>
-                          </MediaPlayerProvider>
-                        </MediaPlayerCurrentTimeProvider>
-                      </PlaylistsLikesProvider>
-                    </QueueResourcesAbridgedIndexProvider>
-                  </QueuesProvider>
-                </NotificationsProvider>
-              </AccountProvider>
+              <HiddenEpisodesProvider>
+                <AccountProvider ssrLoggedInAccount={ssrLoggedInAccount}>
+                  <NotificationsProvider>
+                    <QueuesProvider>
+                      <QueueResourcesAbridgedIndexProvider
+                        ssrQueueResourcesAbridgedIndex={ssrQueueResourcesAbridgedIndex}
+                      >
+                        <PlaylistsLikesProvider>
+                          <MediaPlayerCurrentTimeProvider>
+                            <MediaPlayerProvider>
+                              <MediaPlayerVideoProvider>
+                                <MediaPlayerControlsProvider>
+                                  <AddByRSSListContextProvider>
+                                    <AutoQueueProvider ssrLocalSettings={ssrLocalSettings}>
+                                      <ModalsProvider>
+                                        <CategoriesProvider ssrCategories={categories}>
+                                          {children}
+                                        </CategoriesProvider>
+                                      </ModalsProvider>
+                                    </AutoQueueProvider>
+                                  </AddByRSSListContextProvider>
+                                </MediaPlayerControlsProvider>
+                              </MediaPlayerVideoProvider>
+                            </MediaPlayerProvider>
+                          </MediaPlayerCurrentTimeProvider>
+                        </PlaylistsLikesProvider>
+                      </QueueResourcesAbridgedIndexProvider>
+                    </QueuesProvider>
+                  </NotificationsProvider>
+                </AccountProvider>
+              </HiddenEpisodesProvider>
             </LocalSettingsProvider>
           </NavigationProvider>
         </NextIntlClientProvider>

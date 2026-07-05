@@ -113,6 +113,13 @@
       "marked_as_played": "Marked as Played",
       "mark_as_played_error": "Error marking as played"
     },
+    "hide": {
+      "hide_episode": "Hide Episode",
+      "unhide_episode": "Unhide Episode",
+      "episode_hidden": "Episode hidden",
+      "episode_unhidden": "Episode unhidden",
+      "show_hidden_with_count": "Show hidden ({count})"
+    },
     "playlist": {
       "playlist": "Playlist",
       "playlists": "Playlists",

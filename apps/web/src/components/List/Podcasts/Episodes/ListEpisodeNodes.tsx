@@ -5,6 +5,7 @@ import React, { useMemo } from 'react';
 import type { DTOChannel, DTOItem } from '@podverse/helpers';
 import { Divider } from '@podverse/ui';
 
+import { useHiddenEpisodes } from '../../../../contexts/HiddenEpisodes';
 import { useLikesItemBatch } from '../../../../hooks/useLikesItemBatch';
 import { buildListLikeRow } from '../../../../utils/likes/buildListLikeRow';
 import type { ViewSelectedOption } from '../../../ViewSelector/ViewSelector';
@@ -27,9 +28,10 @@ export function ListEpisodeNodes({
   viewSelected,
   showChannelInfo,
 }: Params): React.ReactNode {
-  const filteredItems = items.filter((item): item is DTOItem & { channel: DTOChannel } =>
-    channel ? true : !!item.channel
-  );
+  const { isHidden, showHidden } = useHiddenEpisodes();
+  const filteredItems = items
+    .filter((item): item is DTOItem & { channel: DTOChannel } => (channel ? true : !!item.channel))
+    .filter((item) => showHidden || !isHidden(item.id_text));
 
   const likeableIdTexts = useMemo(
     () => filteredItems.filter((i) => !i.live_item).map((i) => i.id_text),
@@ -61,7 +63,7 @@ export function ListEpisodeNodes({
                   likeRow={buildListLikeRow(item.id_text, { isLiked, toggle })}
                 />
               )}
-              {idx < items.length - 1 && <Divider />}
+              {idx < filteredItems.length - 1 && <Divider />}
             </React.Fragment>
           );
         })}

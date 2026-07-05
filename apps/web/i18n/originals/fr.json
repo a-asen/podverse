@@ -113,6 +113,13 @@
       "marked_as_played": "Marqué comme joué",
       "mark_as_played_error": "Erreur lors du marquage comme joué"
     },
+    "hide": {
+      "hide_episode": "Masquer l'épisode",
+      "unhide_episode": "Afficher l'épisode",
+      "episode_hidden": "Épisode masqué",
+      "episode_unhidden": "Épisode affiché",
+      "show_hidden_with_count": "Afficher les masqués ({count})"
+    },
     "playlist": {
       "playlist": "Playlist",
       "playlists": "Playlists",

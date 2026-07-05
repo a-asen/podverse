@@ -113,6 +113,13 @@
       "marked_as_played": "Σημειώθηκε ως Αναπαραγωγή",
       "mark_as_played_error": "Σφάλμα κατά την επισήμανση ως αναπαραγωγή"
     },
+    "hide": {
+      "hide_episode": "Απόκρυψη επεισοδίου",
+      "unhide_episode": "Εμφάνιση επεισοδίου",
+      "episode_hidden": "Το επεισόδιο αποκρύφθηκε",
+      "episode_unhidden": "Το επεισόδιο εμφανίστηκε",
+      "show_hidden_with_count": "Εμφάνιση κρυμμένων ({count})"
+    },
     "playlist": {
       "playlist": "Λίστα Αναπαραγωγής",
       "playlists": "Λίστες Αναπαραγωγής",

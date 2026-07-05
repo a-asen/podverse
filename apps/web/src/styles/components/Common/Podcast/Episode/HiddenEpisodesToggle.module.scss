@@ -1,0 +1,15 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  color: var(--text-color-secondary, var(--text-color-primary));
+  padding: var(--spacing-sm) 0;
+  margin-bottom: var(--spacing-sm);
+  user-select: none;
+
+  input {
+    cursor: pointer;
+    accent-color: var(--progress-bar-before);
+  }
+}
