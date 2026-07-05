@@ -5,9 +5,9 @@ import { useQueues } from '../../../contexts/Queue';
 import { AlternateEnclosureButton } from '../Buttons/AlternateEnclosureButton';
 import { ClipButton } from '../Buttons/ClipButton';
 import { MuteButton } from '../Buttons/MuteButton';
+import { PlaybackSpeedControl } from '../Buttons/PlaybackSpeedControl';
 import { PlaylistAddToButton } from '../Buttons/PlaylistAddToButton';
 import { RepeatButton } from '../Buttons/RepeatButton';
-import { SettingsButton } from '../Buttons/SettingsButton';
 import { ShuffleButton } from '../Buttons/ShuffleButton';
 import { VolumeSlider } from '../Sliders/VolumeSlider';
 
@@ -26,7 +26,7 @@ export const MediaPlayerButtonsDesktop = () => {
         {medium_id === MediumEnum.AV && !mpAddByRSS && <ClipButton />}
         <RepeatButton />
         <ShuffleButton />
-        <SettingsButton />
+        <PlaybackSpeedControl />
       </div>
       <div className={styles.endSection}>
         <VolumeSlider />

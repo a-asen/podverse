@@ -363,6 +363,16 @@
     "playback_speed": {
       "playback_speed": "Playback Speed",
       "playback_speed_with_value": "Playback Speed: {speed}",
+      "controls": {
+        "open": "Open playback speed controls",
+        "decrease": "Decrease speed",
+        "increase": "Increase speed",
+        "slider_label": "Playback speed",
+        "presets": "Preset speeds",
+        "add_preset": "Save {speed} as a preset",
+        "remove_preset": "Remove preset {speed}",
+        "reset": "Reset to 1x"
+      },
       "speeds": {
         "0-5": "0.5x",
         "0-75": "0.75x",

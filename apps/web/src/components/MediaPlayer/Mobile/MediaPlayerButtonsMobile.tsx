@@ -6,8 +6,8 @@ import { useQueues } from '../../../contexts/Queue';
 import { AlternateEnclosureButton } from '../Buttons/AlternateEnclosureButton';
 import { JumpBackButtonMobile } from '../Buttons/JumpBackButtonMobile';
 import { JumpForwardButtonMobile } from '../Buttons/JumpForwardButtonMobile';
+import { PlaybackSpeedControl } from '../Buttons/PlaybackSpeedControl';
 import { PlayButtonMobile } from '../Buttons/PlayButtonMobile';
-import { SettingsButton } from '../Buttons/SettingsButton';
 import { TrackNextButtonMobile } from '../Buttons/TrackNextButtonMobile';
 import { TrackPreviousButtonMobile } from '../Buttons/TrackPreviousButtonMobile';
 
@@ -20,7 +20,7 @@ export const MediaPlayerButtonsMobile = () => {
   return (
     <div className={styles.buttons}>
       <AlternateEnclosureButton />
-      <SettingsButton />
+      <PlaybackSpeedControl />
       {medium_id === MediumEnum.AV && (
         <>
           <JumpBackButtonMobile />

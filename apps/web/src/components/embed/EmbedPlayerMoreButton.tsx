@@ -4,9 +4,10 @@ import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 import { FaEllipsis } from 'react-icons/fa6';
 
-import { getNextPlaybackSpeed, getPlaybackTranslationKey } from '@podverse/helpers';
+import { formatPlaybackSpeed, getNextPlaybackSpeed } from '@podverse/helpers';
 import { DropdownMenuPanel, useDropdownKeyboardNavigation } from '@podverse/ui';
 
+import { useLocalSettings } from '../../contexts/LocalSettings';
 import { useMediaPlayer } from '../../contexts/MediaPlayer';
 
 import styles from '../../styles/components/embed/EmbedPlayerMoreButton.module.scss';
@@ -15,17 +16,18 @@ export function EmbedPlayerMoreButton() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
   const { mpPlaybackSpeed, setMPPlaybackSpeed } = useMediaPlayer();
+  const { playbackSpeedPresets } = useLocalSettings();
   const tMediaPlayer = useTranslations('media_player');
   const tMedia = useTranslations('media');
 
   const playbackSpeedOnClick = () => {
-    setMPPlaybackSpeed(getNextPlaybackSpeed(mpPlaybackSpeed));
+    setMPPlaybackSpeed(getNextPlaybackSpeed(mpPlaybackSpeed, playbackSpeedPresets));
   };
 
   const menuItems = [
     {
       label: tMediaPlayer('playback_speed.playback_speed_with_value', {
-        speed: tMediaPlayer(`playback_speed.speeds.${getPlaybackTranslationKey(mpPlaybackSpeed)}`),
+        speed: formatPlaybackSpeed(mpPlaybackSpeed),
       }),
       onClick: playbackSpeedOnClick,
       dismissOnSelect: false,

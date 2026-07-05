@@ -4,9 +4,9 @@ import { useMediaPlayer } from '../../../contexts/MediaPlayer';
 import { useQueues } from '../../../contexts/Queue';
 import { AlternateEnclosureButton } from '../Buttons/AlternateEnclosureButton';
 import { ClipButton } from '../Buttons/ClipButton';
+import { PlaybackSpeedControl } from '../Buttons/PlaybackSpeedControl';
 import { PlaylistAddToButton } from '../Buttons/PlaylistAddToButton';
 import { RepeatButton } from '../Buttons/RepeatButton';
-import { SettingsButton } from '../Buttons/SettingsButton';
 import { ShuffleButton } from '../Buttons/ShuffleButton';
 
 import styles from '../../../styles/components/MediaPlayer/Modal/MediaPlayerButtonsModal.module.scss';
@@ -24,7 +24,7 @@ export const MediaPlayerButtonsModal = () => {
         {medium_id === MediumEnum.AV && !mpAddByRSS && <ClipButton />}
         <RepeatButton />
         <ShuffleButton />
-        <SettingsButton />
+        <PlaybackSpeedControl />
       </div>
     </div>
   );

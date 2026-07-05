@@ -363,6 +363,16 @@
     "playback_speed": {
       "playback_speed": "Velocidad de Reproducción",
       "playback_speed_with_value": "Velocidad de Reproducción: {speed}",
+      "controls": {
+        "open": "Abrir controles de velocidad de reproducción",
+        "decrease": "Reducir velocidad",
+        "increase": "Aumentar velocidad",
+        "slider_label": "Velocidad de reproducción",
+        "presets": "Velocidades preestablecidas",
+        "add_preset": "Guardar {speed} como preajuste",
+        "remove_preset": "Eliminar preajuste {speed}",
+        "reset": "Restablecer a 1x"
+      },
       "speeds": {
         "0-5": "0.5x",
         "0-75": "0.75x",

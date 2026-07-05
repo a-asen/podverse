@@ -363,6 +363,16 @@
     "playback_speed": {
       "playback_speed": "Vitesse de lecture",
       "playback_speed_with_value": "Vitesse de lecture : {speed}",
+      "controls": {
+        "open": "Ouvrir les commandes de vitesse de lecture",
+        "decrease": "Réduire la vitesse",
+        "increase": "Augmenter la vitesse",
+        "slider_label": "Vitesse de lecture",
+        "presets": "Vitesses prédéfinies",
+        "add_preset": "Enregistrer {speed} comme préréglage",
+        "remove_preset": "Supprimer le préréglage {speed}",
+        "reset": "Réinitialiser à 1x"
+      },
       "speeds": {
         "0-5": "0.5x",
         "0-75": "0.75x",

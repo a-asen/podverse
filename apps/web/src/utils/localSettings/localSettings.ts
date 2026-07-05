@@ -2,8 +2,16 @@ import type {
   CategoryMappingKeys,
   LiveItemStatus,
   MediaTypePreference,
+  PlaybackSpeedValue,
   QueryParamsMedium,
   QueryParamsQueueMedium,
+} from '@podverse/helpers';
+import {
+  clampPlaybackSpeed,
+  DEFAULT_PLAYBACK_SPEED,
+  DEFAULT_PLAYBACK_SPEED_PRESETS,
+  isValidPlaybackSpeed,
+  normalizePlaybackSpeedPresets,
 } from '@podverse/helpers';
 import type {
   QueryParamsHomeSort,
@@ -39,6 +47,8 @@ LocalSettingsState Legend:
   - bfd = boostFormDefaults (per value type: send to creator, send to app, your name)
   - cc = cookieConsent (device-level cookie banner choice)
   - pmt = preferredMediaType (default media player enclosure preference: 'audio' | 'video')
+  - ps = playbackSpeed (last-used fine-grained playback speed)
+  - psp = playbackSpeedPresets (user-customized preset speed chips)
 */
 
 export type CookieConsentChoice = 'all' | 'essential' | 'none';
@@ -185,6 +195,8 @@ export interface LocalSettingsState {
   bfd?: BoostFormDefaultsByValueKey;
   cc?: CookieConsentState;
   pmt?: MediaTypePreference; // preferredMediaType (default media player enclosure preference)
+  ps?: PlaybackSpeedValue; // playbackSpeed (last-used fine-grained playback speed)
+  psp?: PlaybackSpeedValue[]; // playbackSpeedPresets (user-customized preset speed chips)
 }
 
 export function handleLocalSettingsUpdate(newState: LocalSettingsState) {
@@ -242,6 +254,8 @@ function getDefaultLocalSettings(): LocalSettingsState {
     fd: {},
     bfd: {},
     pmt: 'video',
+    ps: DEFAULT_PLAYBACK_SPEED,
+    psp: [...DEFAULT_PLAYBACK_SPEED_PRESETS],
   };
 }
 
@@ -275,7 +289,9 @@ function isValidLocalSettings(settings: unknown): settings is LocalSettingsState
     (s.metd === undefined || typeof s.metd === 'string') &&
     (s.bfd === undefined || (typeof s.bfd === 'object' && s.bfd !== null)) &&
     (s.cc === undefined || isValidCookieConsentState(s.cc)) &&
-    (s.pmt === undefined || isValidMediaTypePreference(s.pmt))
+    (s.pmt === undefined || isValidMediaTypePreference(s.pmt)) &&
+    (s.ps === undefined || isValidPlaybackSpeed(s.ps)) &&
+    (s.psp === undefined || (Array.isArray(s.psp) && s.psp.every(isValidPlaybackSpeed)))
   );
 }
 
@@ -292,6 +308,22 @@ export function setPreferredMediaType(pmt: MediaTypePreference): void {
   handleLocalSettingsUpdate({
     ...settings,
     pmt,
+  });
+}
+
+export function setPlaybackSpeed(ps: PlaybackSpeedValue): void {
+  const settings = getParsedLocalSettings();
+  handleLocalSettingsUpdate({
+    ...settings,
+    ps: clampPlaybackSpeed(ps),
+  });
+}
+
+export function setPlaybackSpeedPresets(psp: PlaybackSpeedValue[]): void {
+  const settings = getParsedLocalSettings();
+  handleLocalSettingsUpdate({
+    ...settings,
+    psp: normalizePlaybackSpeedPresets(psp),
   });
 }
 
@@ -334,6 +366,11 @@ export function getParsedLocalSettings(cookieStore?: CookieStore): LocalSettings
       },
       bfd: parsed.bfd !== undefined ? (parsed.bfd as BoostFormDefaultsByValueKey) : defaults.bfd,
       cc,
+      ps: parsed.ps !== undefined ? clampPlaybackSpeed(parsed.ps as number) : defaults.ps,
+      psp:
+        parsed.psp !== undefined
+          ? normalizePlaybackSpeedPresets(parsed.psp as number[])
+          : defaults.psp,
     };
   } catch {
     if (!isServer) {

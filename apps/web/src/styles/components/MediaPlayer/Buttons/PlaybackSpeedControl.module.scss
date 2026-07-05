@@ -1,0 +1,177 @@
+@use '../../../mixins/buttons.scss' as *;
+@use '../../../mixins/focus';
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  @include mediaPlayerButton;
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+}
+
+.panel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000000;
+  width: max-content;
+  max-width: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--background-color-primary);
+  border: 1px solid var(--border-color-opaque);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+.above {
+  bottom: 100%;
+  margin-bottom: var(--spacing-sm);
+}
+
+.below {
+  top: 100%;
+  margin-top: var(--spacing-sm);
+}
+
+.readoutRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.readout {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-color-primary);
+}
+
+.reset {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color-secondary, var(--text-color-primary));
+  text-decoration: underline;
+  padding: var(--spacing-xs);
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border: 1px solid var(--border-color-opaque);
+  border-radius: var(--border-radius-round);
+  background: var(--background-color-opaque);
+  color: var(--text-color-primary);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.slider {
+  flex: 1;
+  min-width: 8rem;
+  accent-color: var(--progress-bar-before);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.presetsSection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.presetChip {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border-color-opaque);
+  border-radius: var(--border-radius-round);
+  overflow: hidden;
+}
+
+.presetChipActive {
+  border-color: var(--progress-bar-before);
+  background: var(--background-color-opaque);
+}
+
+.presetApply {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color-primary);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-variant-numeric: tabular-nums;
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.presetRemove {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border-color-opaque);
+  cursor: pointer;
+  color: var(--text-color-secondary, var(--text-color-primary));
+  padding: 0 var(--spacing-sm);
+
+  &:hover {
+    color: var(--button-danger-bg-hover);
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.presetAdd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  border: 1px dashed var(--border-color-opaque);
+  border-radius: var(--border-radius-round);
+  background: none;
+  cursor: pointer;
+  color: var(--text-color-primary);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-variant-numeric: tabular-nums;
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}

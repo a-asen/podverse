@@ -13,6 +13,7 @@ import type {
   PlaybackMode,
   PlaybackSpeedValue,
 } from '@podverse/helpers';
+import { clampPlaybackSpeed } from '@podverse/helpers';
 
 import type {
   MusicItemPlaybackIntent,
@@ -21,6 +22,7 @@ import type {
   PlaybackTarget,
 } from '../lib/playback';
 import { resolvePlaybackLoadDecision } from '../lib/playback';
+import { useLocalSettings } from './LocalSettings';
 import { useQueueResourcesAbridgedIndex } from './QueueResourcesAbridgedIndex';
 
 /** State for "now playing" when the source is add-by-RSS (no DTO item). */
@@ -94,6 +96,8 @@ type MediaPlayerProviderProps = {
 
 export const MediaPlayerProvider = ({ children }: MediaPlayerProviderProps) => {
   const { queueResourcesAbridgedIndex } = useQueueResourcesAbridgedIndex();
+  const { playbackSpeed: persistedPlaybackSpeed, setPlaybackSpeed: persistPlaybackSpeed } =
+    useLocalSettings();
   const [mpAddByRSS, setMPAddByRSS] = useState<MediaPlayerAddByRSSState>(null);
   const [mpChannel, setMPChannel] = useState<DTOChannel | null>(null);
   const [mpItem, setMPItem] = useState<DTOItem | null>(null);
@@ -113,7 +117,19 @@ export const MediaPlayerProvider = ({ children }: MediaPlayerProviderProps) => {
   const [mpItemSoundbite, setMPItemSoundbite] = useState<DTOItemSoundbite | null>(null);
   const [mpIsPlaying, setMPIsPlaying] = useState<boolean>(false);
   const [mpPlaybackMode, setMPPlaybackMode] = useState<PlaybackMode>('autoplay-next');
-  const [mpPlaybackSpeed, setMPPlaybackSpeed] = useState<PlaybackSpeedValue>(1.0);
+  const [mpPlaybackSpeed, setMPPlaybackSpeedState] =
+    useState<PlaybackSpeedValue>(persistedPlaybackSpeed);
+
+  // Live speed lives here; also persist to the device (local-settings cookie) so it
+  // survives reloads/new sessions.
+  const setMPPlaybackSpeed = useCallback(
+    (val: PlaybackSpeedValue) => {
+      const clamped = clampPlaybackSpeed(val);
+      setMPPlaybackSpeedState(clamped);
+      persistPlaybackSpeed(clamped);
+    },
+    [persistPlaybackSpeed]
+  );
   const [mpIsMuted, setMPIsMuted] = useState<boolean>(false);
   const [mpVolume, setMPVolume] = useState<number>(1.0);
   const [mpDuration, setMPDuration] = useState<number>(0);

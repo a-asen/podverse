@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useLayoutEffect, useState } from 'react';
 
-import type { MediaTypePreference } from '@podverse/helpers';
+import type { MediaTypePreference, PlaybackSpeedValue } from '@podverse/helpers';
+import { clampPlaybackSpeed, normalizePlaybackSpeedPresets } from '@podverse/helpers';
 
 import type { ViewSelectedOption } from '../components/ViewSelector/ViewSelector';
 import { COOKIE_CONSENT_MODEL_VERSION } from '../lib/cookieConsent/cookieConsentPolicy';
@@ -39,6 +40,12 @@ type LocalSettingsContextType = {
   setCookieConsent: (choice: CookieConsentChoice) => void;
   preferredMediaType: MediaTypePreference;
   setPreferredMediaType: (pmt: MediaTypePreference) => void;
+  /** Last-used fine-grained playback speed (device-persisted). */
+  playbackSpeed: PlaybackSpeedValue;
+  setPlaybackSpeed: (ps: PlaybackSpeedValue) => void;
+  /** User-customized preset speed chips shown in the speed popover. */
+  playbackSpeedPresets: PlaybackSpeedValue[];
+  setPlaybackSpeedPresets: (psp: PlaybackSpeedValue[]) => void;
 };
 
 type LocalSettingsProps = {
@@ -72,6 +79,20 @@ export const LocalSettingsProvider: React.FC<LocalSettingsProps> = ({
   const [preferredMediaType, setPreferredMediaType] = useState<MediaTypePreference>(
     ssrLocalSettings.pmt ?? 'video'
   );
+  const [playbackSpeed, setPlaybackSpeedState] = useState<PlaybackSpeedValue>(() =>
+    clampPlaybackSpeed(ssrLocalSettings.ps ?? 1.0)
+  );
+  const [playbackSpeedPresets, setPlaybackSpeedPresetsState] = useState<PlaybackSpeedValue[]>(() =>
+    normalizePlaybackSpeedPresets(ssrLocalSettings.psp ?? [1.0, 1.25, 1.5, 2.0])
+  );
+
+  const setPlaybackSpeed = (ps: PlaybackSpeedValue) => {
+    setPlaybackSpeedState(clampPlaybackSpeed(ps));
+  };
+
+  const setPlaybackSpeedPresets = (psp: PlaybackSpeedValue[]) => {
+    setPlaybackSpeedPresetsState(normalizePlaybackSpeedPresets(psp));
+  };
 
   const setCookieConsent = (choice: CookieConsentChoice) => {
     if (choice === 'none') {
@@ -99,6 +120,8 @@ export const LocalSettingsProvider: React.FC<LocalSettingsProps> = ({
       bfd: boostFormDefaults,
       cc: cookieConsent !== undefined ? cookieConsent : existingSettings.cc,
       pmt: preferredMediaType,
+      ps: playbackSpeed,
+      psp: playbackSpeedPresets,
     });
   }, [
     uiTheme,
@@ -109,6 +132,8 @@ export const LocalSettingsProvider: React.FC<LocalSettingsProps> = ({
     boostFormDefaults,
     cookieConsent,
     preferredMediaType,
+    playbackSpeed,
+    playbackSpeedPresets,
   ]);
 
   return (
@@ -132,6 +157,10 @@ export const LocalSettingsProvider: React.FC<LocalSettingsProps> = ({
         setCookieConsent,
         preferredMediaType,
         setPreferredMediaType,
+        playbackSpeed,
+        setPlaybackSpeed,
+        playbackSpeedPresets,
+        setPlaybackSpeedPresets,
       }}
     >
       {children}
