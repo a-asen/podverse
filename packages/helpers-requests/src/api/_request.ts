@@ -53,6 +53,7 @@ import {
 } from './account/follow/addByRSSChannel.js';
 import { reqAccountFollowChannel, reqAccountUnfollowChannel } from './account/follow/channel.js';
 import { reqAccountFollowPlaylist, reqAccountUnfollowPlaylist } from './account/follow/playlist.js';
+import { reqAccountHideItem, reqAccountUnhideItem } from './account/hiddenItem.js';
 import {
   reqAccountNotificationChannelCreate,
   reqAccountNotificationChannelDelete,
@@ -523,6 +524,16 @@ export class ApiRequestService {
 
   reqAccountUnfollowChannel(params: { channel_id_text: string }) {
     return reqAccountUnfollowChannel(this, params);
+  }
+
+  /* ACCOUNT > HIDDEN ITEM */
+
+  reqAccountHideItem(params: { item_id_text: string }) {
+    return reqAccountHideItem(this, params);
+  }
+
+  reqAccountUnhideItem(params: { item_id_text: string }) {
+    return reqAccountUnhideItem(this, params);
   }
 
   /* ACCOUNT > FOLLOW > ADD BY RSS CHANNEL */

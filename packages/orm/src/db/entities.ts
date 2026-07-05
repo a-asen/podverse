@@ -8,6 +8,7 @@ import { AccountFollowingAddByRSSChannel } from '@orm/entities/account/accountFo
 import { AccountFollowingChannel } from '@orm/entities/account/accountFollowingChannel.js';
 import { AccountFollowingPlaylist } from '@orm/entities/account/accountFollowingPlaylist.js';
 import { AccountGooglePlayPurchase } from '@orm/entities/account/accountGooglePlayPurchase.js';
+import { AccountHiddenItem } from '@orm/entities/account/accountHiddenItem.js';
 import { AccountMembership } from '@orm/entities/account/accountMembership.js';
 import { AccountMembershipStatus } from '@orm/entities/account/accountMembershipStatus.js';
 import { AccountMetaboost } from '@orm/entities/account/accountMetaboost.js';
@@ -133,6 +134,7 @@ export const entities = [
   AccountFollowingAddByRSSChannel,
   AccountFollowingChannel,
   AccountFollowingPlaylist,
+  AccountHiddenItem,
   AccountGooglePlayPurchase,
   AccountMembership,
   AccountMembershipStatus,

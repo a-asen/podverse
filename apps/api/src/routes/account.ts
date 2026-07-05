@@ -7,6 +7,7 @@ import { AccountFollowingAccountController } from '@api/controllers/account/acco
 import { AccountFollowingAddByRSSChannelController } from '@api/controllers/account/accountFollowingAddByRSSChannel.js';
 import { AccountFollowingChannelController } from '@api/controllers/account/accountFollowingChannel.js';
 import { AccountFollowingPlaylistController } from '@api/controllers/account/accountFollowingPlaylist.js';
+import { AccountHiddenItemController } from '@api/controllers/account/accountHiddenItem.js';
 import { AccountNotificationChannelController } from '@api/controllers/account/accountNotificationChannel.js';
 import { AccountNotificationChannelTypeController } from '@api/controllers/account/accountNotificationChannelType.js';
 import { AccountUPDeviceController } from '@api/controllers/account/accountUPDevice.js';
@@ -158,6 +159,9 @@ router.get(
 
 router.post('/follow/channel', asyncHandler(AccountFollowingChannelController.followChannel));
 router.post('/unfollow/channel', asyncHandler(AccountFollowingChannelController.unfollowChannel));
+
+router.post('/hide/item', asyncHandler(AccountHiddenItemController.hideItem));
+router.post('/unhide/item', asyncHandler(AccountHiddenItemController.unhideItem));
 
 router.post('/follow/playlist', asyncHandler(AccountFollowingPlaylistController.followPlaylist));
 router.post(

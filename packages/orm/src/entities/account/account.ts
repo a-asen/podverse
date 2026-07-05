@@ -21,6 +21,7 @@ import type { AccountFollowingAddByRSSChannel } from './accountFollowingAddByRSS
 import type { AccountFollowingChannel } from './accountFollowingChannel.js';
 import type { AccountFollowingPlaylist } from './accountFollowingPlaylist.js';
 import type { AccountGooglePlayPurchase } from './accountGooglePlayPurchase.js';
+import type { AccountHiddenItem } from './accountHiddenItem.js';
 import type { AccountMembershipStatus } from './accountMembershipStatus.js';
 import type { AccountMetaboost } from './accountMetaboost.js';
 import type { AccountNotificationChannel } from './accountNotificationChannel.js';
@@ -91,6 +92,9 @@ export class Account {
     (accountFollowingChannel: AccountFollowingChannel) => accountFollowingChannel.account
   )
   account_following_channels!: AccountFollowingChannel[];
+
+  @OneToMany('AccountHiddenItem', (accountHiddenItem: AccountHiddenItem) => accountHiddenItem.account)
+  account_hidden_items!: AccountHiddenItem[];
 
   @OneToMany(
     'AccountFollowingPlaylist',

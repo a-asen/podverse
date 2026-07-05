@@ -77,6 +77,7 @@ const privateRelations: FindOptionsRelations<Account> = findOptionsRelationsFrom
   'account_following_accounts',
   'account_following_add_by_rss_channels',
   'account_following_playlists',
+  'account_hidden_items',
   // 'account_google_play_purchases',
   'account_membership_status',
   'account_membership_status.account_membership',

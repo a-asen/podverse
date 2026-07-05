@@ -69,7 +69,7 @@ export const CommonEpisodeListRow: React.FC<EpisodeListRowProps> = ({
   const { durationStr, positionStr } = getDurationAndPositionStr(item, queueResourcesAbridgedIndex);
   const { autoQueueConfig } = useAutoQueue();
   const { isHidden, toggleHidden } = useHiddenEpisodes();
-  const episodeIsHidden = isHidden(item.id_text);
+  const episodeIsHidden = isHidden(item);
 
   const isActiveItem = item.id === mpItem?.id;
 
@@ -187,7 +187,7 @@ export const CommonEpisodeListRow: React.FC<EpisodeListRowProps> = ({
   };
 
   const hideEpisodeOnClick = () => {
-    toggleHidden(item.id_text);
+    toggleHidden(item);
     showToast(
       episodeIsHidden ? tFeatures('hide.episode_unhidden') : tFeatures('hide.episode_hidden'),
       'success'

@@ -7,6 +7,7 @@ import type { DTOAccountFollowingAddByRSSChannel } from './accountFollowingAddBy
 import type { DTOAccountFollowingChannel } from './accountFollowingChannel.js';
 import type { DTOAccountFollowingPlaylist } from './accountFollowingPlaylist.js';
 import type { DTOAccountGooglePlayPurchase } from './accountGooglePlayPurchase.js';
+import type { DTOAccountHiddenItem } from './accountHiddenItem.js';
 import type { DTOAccountMembershipStatus } from './accountMembershipStatus.js';
 import type { DTOAccountNotificationChannel } from './accountNotificationChannel.js';
 import type { DTOAccountPayPalOrder } from './accountPayPalOrder.js';
@@ -31,6 +32,7 @@ export interface DTOAccount {
   account_following_accounts?: DTOAccountFollowingAccount[];
   account_following_add_by_rss_channels?: DTOAccountFollowingAddByRSSChannel[];
   account_following_channels?: DTOAccountFollowingChannel[];
+  account_hidden_items?: DTOAccountHiddenItem[];
   account_following_playlists?: DTOAccountFollowingPlaylist[];
   account_google_play_purchases?: DTOAccountGooglePlayPurchase[];
   account_membership_status?: DTOAccountMembershipStatus;

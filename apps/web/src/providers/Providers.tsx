@@ -65,8 +65,8 @@ export default function Providers({
           <NavigationProvider>
             <LocalSettingsProvider ssrLocalSettings={ssrLocalSettings}>
               <ConsentGatedIntegrations />
-              <HiddenEpisodesProvider>
-                <AccountProvider ssrLoggedInAccount={ssrLoggedInAccount}>
+              <AccountProvider ssrLoggedInAccount={ssrLoggedInAccount}>
+                <HiddenEpisodesProvider>
                   <NotificationsProvider>
                     <QueuesProvider>
                       <QueueResourcesAbridgedIndexProvider
@@ -94,8 +94,8 @@ export default function Providers({
                       </QueueResourcesAbridgedIndexProvider>
                     </QueuesProvider>
                   </NotificationsProvider>
-                </AccountProvider>
-              </HiddenEpisodesProvider>
+                </HiddenEpisodesProvider>
+              </AccountProvider>
             </LocalSettingsProvider>
           </NavigationProvider>
         </NextIntlClientProvider>

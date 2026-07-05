@@ -17,6 +17,7 @@ export * from './account/accountFCMDevice.js';
 export * from './account/accountFollowingAccount.js';
 export * from './account/accountFollowingAddByRSSChannel.js';
 export * from './account/accountFollowingChannel.js';
+export * from './account/accountHiddenItem.js';
 export * from './account/accountFollowingPlaylist.js';
 export * from './account/accountGooglePlayPurchase.js';
 export * from './account/accountMembership.js';

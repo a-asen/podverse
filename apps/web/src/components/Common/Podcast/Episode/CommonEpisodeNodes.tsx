@@ -22,7 +22,7 @@ export const CommonEpisodeListNodes: React.FC<EpisodeListNodesProps> = ({
   const { isHidden, showHidden } = useHiddenEpisodes();
   const filteredItems = items
     .filter((item): item is DTOItem & { channel: DTOChannel } => (channel ? true : !!item.channel))
-    .filter((item) => showHidden || !isHidden(item.id_text));
+    .filter((item) => showHidden || !isHidden(item));
 
   if (viewSelected === 'rows') {
     return (
